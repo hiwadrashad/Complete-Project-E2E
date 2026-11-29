@@ -3,14 +3,6 @@
 @inject HttpClient http
 @rendermode InteractiveServer
 
-<h3>OnClick Test</h3>
-
-<button class="btn btn-primary" @onclick="ButtonClicked">
-    Click me
-</button>
-
-<p>@message</p>
-
 <h3>Cart</h3>
 
 @if (!string.IsNullOrEmpty(orderMessage))
@@ -37,12 +29,6 @@
 
 </form>
 @code {
-    private string message = "Waiting for click...";
-
-    private void ButtonClicked()
-    {
-        message = "Button clicked successfully!";
-    }
 
     [Parameter]
     public Guid ProductId { get; set; }
