@@ -25,4 +25,8 @@
     <ProjectReference Include="..\E2E.Library\E2E.Library.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Components\Pages\" />
+  </ItemGroup>
+
 </Project>
