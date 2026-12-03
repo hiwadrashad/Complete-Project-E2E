@@ -1,0 +1,13 @@
+﻿.login-page {
+    min-height: 100vh;
+    background-image: url('/images/login-background.avif');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+    .login-page .card {
+        border: none;
+        border-radius: 12px;
+        background-color: rgba(255, 255, 255, 0.95);
+    }
