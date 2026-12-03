@@ -11,6 +11,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Complete-Project-E2E\Complete-Project-E2E.csproj" />
+    <ProjectReference Include="..\E2E.CustomerService\E2E.CustomerService.csproj" />
     <ProjectReference Include="..\E2E.OrderService\E2E.OrderService.csproj" />
     <ProjectReference Include="..\E2E.ProductService\E2E.ProductService.csproj" />
   </ItemGroup>

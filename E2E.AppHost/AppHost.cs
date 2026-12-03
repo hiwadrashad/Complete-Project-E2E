@@ -7,4 +7,6 @@ builder.AddProject<Projects.Complete_Project_E2E>("webfrontend")
     .WithReference(productAPI)
     .WithReference(orderAPI);
 
+builder.AddProject<Projects.E2E_CustomerService>("e2e-customerservice");
+
 builder.Build().Run();
