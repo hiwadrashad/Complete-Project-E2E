@@ -34,6 +34,7 @@ builder.Services.AddRazorPages()
     .AddMicrosoftIdentityUI();
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
+builder.Services.AddCascadingAuthenticationState();
 builder.Services.AddHttpClient();
 
 var app = builder.Build();
