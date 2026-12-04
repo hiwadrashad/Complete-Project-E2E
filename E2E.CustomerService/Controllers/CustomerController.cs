@@ -1,6 +1,7 @@
 ﻿
 using E2E.CustomerService.Data;
 using E2E.Library.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -8,6 +9,7 @@ namespace E2E.CustomerService.Controllers;
 
 [ApiController]
 [Route("api/[controller]")]
+[Authorize]
 public class CustomerController : ControllerBase
 {
     private readonly CustomerDbContext _context;
@@ -17,6 +19,32 @@ public class CustomerController : ControllerBase
         _context = context;
     }
 
+    // GET: api/customer/me
+    // Retrieves the currently authenticated Entra ID user
+    [HttpGet("me")]
+    public IActionResult GetCurrentCustomer()
+    {
+        var identityUserId = User.FindFirst("oid")?.Value;
+
+        var email = User.FindFirst("preferred_username")?.Value;
+
+        var firstName = User.FindFirst("given_name")?.Value;
+
+        var lastName = User.FindFirst("family_name")?.Value;
+
+        if (string.IsNullOrEmpty(identityUserId))
+            return Unauthorized("User identity not found.");
+
+        return Ok(new
+        {
+            IdentityUserId = identityUserId,
+            Email = email,
+            FirstName = firstName,
+            LastName = lastName
+        });
+    }
+
+    // GET: api/customer/{id}
     [HttpGet("{id:guid}")]
     public async Task<IActionResult> GetCustomer(Guid id)
     {
@@ -30,6 +58,7 @@ public class CustomerController : ControllerBase
         return Ok(customer);
     }
 
+    // GET: api/customer
     [HttpGet]
     public async Task<IActionResult> GetCustomers()
     {
@@ -40,6 +69,7 @@ public class CustomerController : ControllerBase
         return Ok(customers);
     }
 
+    // POST: api/customer
     [HttpPost]
     public async Task<IActionResult> CreateCustomer(
         CustomerModel customer)
@@ -58,6 +88,7 @@ public class CustomerController : ControllerBase
         );
     }
 
+    // PUT: api/customer/{id}
     [HttpPut("{id:guid}")]
     public async Task<IActionResult> UpdateCustomer(
         Guid id,
@@ -78,6 +109,7 @@ public class CustomerController : ControllerBase
         return Ok(customer);
     }
 
+    // DELETE: api/customer/{id}
     [HttpDelete("{id:guid}")]
     public async Task<IActionResult> DeleteCustomer(Guid id)
     {
